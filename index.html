@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Peach 🍑</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+}
+
+/* Floating teddy bears */
+.teddy {
+  position: absolute;
+  font-size: 35px;
+  animation: float 6s linear infinite;
+  opacity: 0.9;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+p {
+  font-size: 18px;
+  margin: 5px 20px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background-color: white;
+  color: #ff4e78;
+}
+
+#yesBtn:hover {
+  background-color: #ff4e78;
+  color: white;
+}
+
+#noBtn {
+  background-color: #ff6b81;
+  color: white;
+  position: absolute;
+}
+
+#message {
+  font-size: 22px;
+  margin-top: 20px;
+  padding: 0 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Peach 🍑</h1>
+<p>Staretti, my beautiful Peach…</p>
+<p>You make my world softer than teddy bears 🧸💕</p>
+<p>Will you be my Valentine?</p>
+
+<button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+<button id="noBtn" onmouseover="moveButton()">No 💔</button>
+
+<div id="message"></div>
+
+<script>
+function sayYes() {
+  document.getElementById("message").innerHTML =
+    "You just made me the happiest person alive, Peach 🥹💖 I can't wait to spoil you with cuddles, kisses and infinite teddy bears 🧸💕";
+}
+
+// Make the No button run away
+function moveButton() {
+  var btn = document.getElementById("noBtn");
+  var x = Math.random() * (window.innerWidth - 100);
+  var y = Math.random() * (window.innerHeight - 50);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+// Create floating teddy bears
+function createTeddy() {
+  var teddy = document.createElement("div");
+  teddy.className = "teddy";
+  teddy.innerHTML = "🧸";
+  teddy.style.left = Math.random() * 100 + "vw";
+  teddy.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(teddy);
+
+  setTimeout(() => {
+    teddy.remove();
+  }, 6000);
+}
+
+setInterval(createTeddy, 400);
+</script>
+
+</body>
+</html>
